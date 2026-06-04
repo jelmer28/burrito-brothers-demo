@@ -1,0 +1,54 @@
+BURRITO BROTHERS — DEMO WEBSITE (definitieve versie)
+=====================================================
+
+INHOUD VAN DEZE MAP:
+  index.html          Homepage
+  menu.html           Menu + winkelmandje
+  catering.html       Catering
+  vacatures.html      Vacatures
+  creators-club.html  Creators Club
+  allergenen.html     Allergenen
+  dashboard.html      Admin-dashboard (mockup)
+  shared.css          Gedeelde stijl  <-- bevat de mobiele fix
+  shared.js           Gedeelde footer + menu
+  vercel.json         Nette URL's zonder .html
+  img/                Alle foto's en logo's
+
+BELANGRIJK: laat alle bestanden in DEZE map staan, op hetzelfde niveau.
+index.html moet rechtstreeks in de hoofdmap staan (niet in een submap).
+
+----------------------------------------------------
+LIVE ZETTEN OP VERCEL (schone start)
+----------------------------------------------------
+1. Verwijder je oude GitHub-repo 'burrito-brothers' volledig
+   (GitHub > repo > Settings > onderaan 'Delete this repository').
+   En verwijder het project in Vercel (Project > Settings > Delete).
+
+2. Maak een NIEUWE lege repo op GitHub: burrito-brothers
+
+3. Open deze map in VS Code en push:
+     git init
+     git config user.email "jelmerzijl@gmail.com"
+     git add .
+     git commit -m "Burrito Brothers demo - definitief"
+     git branch -M main
+     git remote add origin https://github.com/jelmer28/burrito-brothers.git
+     git push -u origin main
+
+4. Vercel > Add New > Project > importeer burrito-brothers
+   - Application Preset: Other
+   - Root Directory: ./   (controleer dat index.html zichtbaar is)
+   - Deploy
+
+5. Open de URL. Pagina's:
+     /            home
+     /menu        menu
+     /dashboard   dashboard
+
+----------------------------------------------------
+ZIE JE TOCH NOG DE OUDE VERSIE? -> CACHE LEEGMAKEN
+----------------------------------------------------
+- Telefoon: open de site in een PRIVE/incognito tabblad,
+  of ververs met de pagina hard herladen.
+- Laptop (Chrome/Edge): druk Ctrl + Shift + R (hard refresh).
+- Of test eerst lokaal: dubbelklik index.html in deze map.

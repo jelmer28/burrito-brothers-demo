@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allergenen — Burrito Brothers · Leeuwarden</title>
+<meta name="description" content="Allergenenoverzicht van Burrito Brothers. Bekijk per gerecht welke allergenen aanwezig zijn of kunnen voorkomen. Laat ons je allergieën en dieetwensen weten.">
+<meta name="theme-color" content="#0F5132">
+<link rel="icon" type="image/png" href="img/logo_dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+.legend .li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:50px;font-size:.9rem}
+.legend .mark{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:.85rem}
+.mark.has{background:var(--green);color:#fff}
+.mark.may{background:#fff;border:2px solid var(--orange);color:var(--orange)}
+.tabs-wrap{position:sticky;top:60px;z-index:800;background:var(--cream);border-bottom:1px solid var(--line);padding:14px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;font-family:var(--display);font-weight:600;font-size:.85rem;padding:9px 16px;border-radius:50px;background:#fff;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--orange);color:var(--orange)}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.tablecat{margin-bottom:40px;scroll-margin-top:130px}
+.tablecat h2{font-size:1.5rem;color:var(--green);margin-bottom:16px}
+.table-scroll{overflow-x:auto;border-radius:16px;box-shadow:var(--shadow-sm);border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px}
+thead th{background:var(--green);color:#fff;font-family:var(--display);font-weight:600;font-size:.72rem;padding:12px 8px;text-align:center;vertical-align:bottom;position:sticky;top:0}
+thead th.dish{text-align:left;min-width:180px;padding-left:18px;position:sticky;left:0;z-index:3}
+tbody td{padding:11px 8px;text-align:center;border-top:1px solid var(--line);font-size:.85rem}
+tbody td.dish{text-align:left;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--ink);padding-left:18px;position:sticky;left:0;background:#fff;z-index:2}
+tbody tr:nth-child(even) td{background:var(--cream)}
+tbody tr:nth-child(even) td.dish{background:var(--cream)}
+tbody tr:hover td{background:rgba(255,122,0,.06)}
+tbody tr:hover td.dish{background:rgba(255,122,0,.06)}
+.cell-has{color:var(--green);font-weight:800}
+.cell-may{color:var(--orange);font-weight:800}
+.none-note{color:var(--ink-soft);font-size:.82rem;font-style:italic}
+.disclaimer{background:var(--green);color:#fff;border-radius:20px;padding:30px 34px;margin-top:10px;display:flex;gap:18px;align-items:flex-start}
+.disclaimer .ic{flex-shrink:0;width:48px;height:48px;border-radius:13px;background:rgba(255,122,0,.2);display:flex;align-items:center;justify-content:center}
+.disclaimer .ic svg{width:26px;height:26px;stroke:var(--orange);fill:none;stroke-width:2}
+.disclaimer h3{font-size:1.2rem;margin-bottom:6px}
+.disclaimer p{color:rgba(255,255,255,.85);font-size:.95rem}
+@media(max-width:680px){.tabs-wrap{top:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><img src="img/logo_white.png" alt="Burrito Brothers"></a>
+    <nav class="navlinks" id="navlinks">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="catering.html">Catering</a>
+      <a href="vacatures.html">Vacatures</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="menu.html" class="btn btn-orange">Bestel nu</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="bg"><img src="img/burrito_gemaakt.jpg" alt=""></div>
+  <div class="wrap inner">
+    <span class="kicker"><span class="pip"></span>Voedselveiligheid</span>
+    <h1>Allergenen&shy;overzicht</h1>
+    <p>Bekijk per gerecht welke allergenen aanwezig zijn of kunnen voorkomen. Heb je een allergie of dieetwens? Laat het ons altijd weten.</p>
+    <div class="legend">
+      <div class="li"><span class="mark has">✓</span> Bevat dit allergeen</div>
+      <div class="li"><span class="mark may">*</span> Kan dit allergeen bevatten</div>
+    </div>
+  </div>
+</section>
+
+<div class="tabs-wrap">
+  <div class="wrap"><div class="tabs" id="tabs"></div></div>
+</div>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div id="root"></div>
+    <div class="disclaimer reveal">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+      <div>
+        <h3>Let op: gedeelde keuken</h3>
+        <p>Ondanks onze zorgvuldige inspanningen om kruisbesmetting te voorkomen, worden al onze gerechten bereid in een gedeelde keukenomgeving en kunnen ze sporen van allergenen bevatten. Laat ons altijd weten welke allergieën en dieetwensen je hebt, zodat wij hier rekening mee kunnen houden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+
+<script src="shared.js"></script>
+<script>
+// Allergenen-kolommen (volgorde zoals officiële lijst)
+const COLS=["Ei","Gluten","Lupine","Noten","Pinda's","Melk","Mosterd","Zwaveldioxide","Weekdieren","Vis","Soja","Sesamzaad","Selderij","Schaaldieren","Peulvruchten","Sulfieten"];
+// h = bevat, m = kan bevatten. Gebaseerd op de officiële allergenenlijst van Burrito Brothers.
+// Per gerecht: object met kolomnaam -> 'h' of 'm'
+function mk(has=[],may=[]){const o={};has.forEach(k=>o[k]='h');may.forEach(k=>o[k]='m');return o;}
+const DATA=[
+ {cat:"Burrito's",items:[
+   ["Classic Burrito", mk(["Gluten","Melk","Mosterd","Soja","Selderij","Peulvruchten","Sulfieten"])],
+   ["Brothers Burrito", mk(["Gluten","Mosterd","Soja","Selderij","Peulvruchten"])],
+   ["Power Burrito", mk(["Gluten","Melk","Mosterd","Soja","Selderij","Peulvruchten","Sulfieten"])],
+   ["BBQ Beef Burrito", mk(["Gluten","Melk","Mosterd","Soja","Selderij","Sulfieten"])],
+   ["Plant Burrito", mk(["Gluten","Mosterd","Soja","Selderij","Peulvruchten","Sesamzaad","Sulfieten"])],
+   ["Vegan Garlic Burrito", mk(["Gluten","Mosterd","Soja","Selderij","Peulvruchten","Sesamzaad","Sulfieten"])],
+ ]},
+ {cat:"Bowls",items:[
+   ["Classic Bowl", mk(["Melk","Mosterd","Soja","Selderij","Peulvruchten"])],
+   ["Brothers Bowl", mk(["Mosterd","Selderij"])],
+   ["Power Bowl", mk(["Melk","Mosterd","Soja","Selderij","Peulvruchten"])],
+   ["BBQ Beef Bowl", mk(["Melk","Mosterd","Soja","Selderij"])],
+   ["Plant Bowl", mk(["Mosterd","Soja","Selderij","Peulvruchten"])],
+   ["Vegan Garlic Bowl", mk(["Mosterd","Soja","Selderij","Peulvruchten"])],
+ ]},
+ {cat:"Burgers",items:[
+   ["Classic Burger", mk(["Ei","Gluten","Melk"], ["Noten","Pinda's","Mosterd","Soja","Selderij","Schaaldieren","Peulvruchten"])],
+   ["Vega Burger", mk(["Ei","Gluten","Melk","Sulfieten"], ["Noten","Pinda's","Mosterd","Soja","Selderij","Schaaldieren","Peulvruchten"])],
+   ["Pulled Chicken Burger", mk(["Ei","Gluten","Melk","Soja","Sulfieten"], ["Noten","Pinda's","Mosterd","Selderij","Schaaldieren","Peulvruchten"])],
+   ["Burger Bowl", mk(["Ei","Gluten","Melk","Soja"])],
+   ["Vega Burger Bowl", mk(["Ei","Gluten","Melk","Soja","Peulvruchten"])],
+ ]},
+ {cat:"Burriquitas",items:[
+   ["Classic Burriquita", mk(["Gluten","Melk","Mosterd","Soja","Selderij","Peulvruchten","Sulfieten"])],
+   ["Brothers Burriquita", mk(["Gluten","Mosterd","Soja","Selderij"])],
+   ["Power Burriquita", mk(["Gluten","Melk","Mosterd","Soja","Selderij","Peulvruchten","Sulfieten"])],
+   ["BBQ Beef Burriquita", mk(["Gluten","Melk","Mosterd","Soja","Selderij","Sulfieten"])],
+   ["Plant Burriquita", mk(["Gluten","Mosterd","Soja","Selderij","Peulvruchten"])],
+   ["Vegan Garlic Burriquita", mk(["Gluten","Mosterd","Soja","Selderij","Peulvruchten"])],
+ ]},
+ {cat:"Quesadilla's",items:[
+   ["Quesadilla Pulled Chicken", mk(["Gluten","Melk","Soja"])],
+   ["Quesadilla Plant", mk(["Gluten","Mosterd","Soja","Selderij","Peulvruchten","Sesamzaad"])],
+   ["Quesadilla Chicken", mk(["Gluten","Melk","Soja","Selderij","Peulvruchten"])],
+   ["Quesadilla BBQ Beef", mk(["Gluten","Melk","Soja"])],
+ ]},
+ {cat:"Sides",items:[
+   ["Frisse Salade", mk(["Mosterd","Selderij"])],
+   ["Verse Fruitsalade", mk([])],
+   ["Gebakken Aardappel Wedges", mk([])],
+   ["Tortilla Chips", mk([], ["Gluten"])],
+   ["Guacamole", mk(["Mosterd","Selderij"])],
+   ["Pico de Gallo", mk(["Mosterd","Selderij"])],
+ ]},
+ {cat:"Dips & Sausjes",items:[
+   ["Smokey Chipotle Mayo", mk(["Mosterd","Selderij"])],
+   ["Sriracha Mayonaise", mk([])],
+   ["Knoflook Mayonaise", mk(["Mosterd","Selderij"])],
+   ["Barbecue Tomaat Salsa", mk(["Selderij"])],
+   ["Crème Fraiche", mk(["Melk"])],
+   ["Truffel Mayonaise", mk(["Ei","Mosterd","Soja","Selderij"])],
+ ]},
+ {cat:"Desserts",items:[
+   ["Vegan Orange Brownie", mk(["Gluten","Noten","Soja","Sesamzaad","Selderij","Peulvruchten"], ["Pinda's"])],
+   ["Pecan Caramel Brownie Fudge", mk(["Ei","Gluten","Noten","Melk","Soja","Selderij","Peulvruchten"])],
+   ["Lemon Cheesecake", mk(["Ei","Gluten","Melk","Peulvruchten"], ["Soja"])],
+   ["Dubai Gold Gebak", mk(["Ei","Gluten","Noten","Melk","Soja","Selderij","Peulvruchten"])],
+ ]},
+ {cat:"Drinks",items:[
+   ["Frisdranken & sappen", mk([])],
+   ["Kefir & Kombucha", mk([])],
+   ["Mama Bio Lemonades", mk([])],
+ ]},
+ {cat:"Beers",items:[
+   ["Corona", mk([])],
+   ["Corona Cero 0.0", mk(["Gluten","Sulfieten"])],
+   ["Desperados Original", mk(["Gluten","Sulfieten"])],
+   ["Desperados 0.0", mk(["Gluten","Sulfieten"])],
+   ["Brouwerij 't IJ — IJwit", mk(["Gluten","Selderij","Sulfieten"])],
+ ]},
+];
+
+const tabs=document.getElementById('tabs'),root=document.getElementById('root');
+function slug(s){return s.toLowerCase().replace(/[^a-z]+/g,'-');}
+
+DATA.forEach((cat,ci)=>{
+  const t=document.createElement('button');
+  t.className='tab'+(ci===0?' active':'');t.textContent=cat.cat;
+  t.onclick=()=>document.getElementById('ac-'+slug(cat.cat)).scrollIntoView({behavior:'smooth',block:'start'});
+  tabs.appendChild(t);
+
+  const sec=document.createElement('div');sec.className='tablecat';sec.id='ac-'+slug(cat.cat);
+  let head='<th class="dish">Gerecht</th>'+COLS.map(c=>`<th>${c}</th>`).join('');
+  let rows=cat.items.map(([name,al])=>{
+    const allClear=COLS.every(c=>!al[c]);
+    const cells=COLS.map(c=>{
+      if(al[c]==='h')return '<td class="cell-has">✓</td>';
+      if(al[c]==='m')return '<td class="cell-may">*</td>';
+      return '<td></td>';
+    }).join('');
+    return `<tr><td class="dish">${name}${allClear?' <span class="none-note">— geen</span>':''}</td>${cells}</tr>`;
+  }).join('');
+  sec.innerHTML=`<h2>${cat.cat}</h2><div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  root.appendChild(sec);
+});
+
+// active tab on scroll
+const secs=DATA.map(c=>document.getElementById('ac-'+slug(c.cat)));
+const tabEls=[...tabs.children];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;tabEls.forEach((t,i)=>t.classList.toggle('active','ac-'+slug(DATA[i].cat)===id));const at=tabs.querySelector('.active');if(at)at.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}}),{rootMargin:'-130px 0px -75% 0px'});
+secs.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burrito Brothers — Verse Burrito's, Bowls & Burgers · Leeuwarden</title>
+<meta name="description" content="Verse burrito's, bowls en burgers, snel bij jou bezorgd in Leeuwarden. Dagelijks bereid met verse ingrediënten en boordevol smaak. Bestel online of haal af.">
+<meta name="theme-color" content="#0F5132">
+<meta property="og:title" content="Burrito Brothers — Ready to Roll">
+<meta property="og:description" content="Verse burrito's, bowls en burgers, snel bij jou bezorgd in Leeuwarden.">
+<meta property="og:image" content="img/trio_burger.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/logo_dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0F5132;
+  --green-deep:#0a3a24;
+  --green-soft:#16683f;
+  --cream:#FAF7F2;
+  --cream-2:#f1ece3;
+  --orange:#FF7A00;
+  --orange-deep:#e66e00;
+  --ink:#1a1a1a;
+  --ink-soft:#5a5a55;
+  --white:#ffffff;
+  --line:rgba(15,81,50,.12);
+  --shadow-sm:0 4px 18px rgba(15,81,50,.07);
+  --shadow:0 14px 40px rgba(15,81,50,.12);
+  --shadow-lg:0 26px 60px rgba(15,81,50,.16);
+  --display:"Sora",system-ui,sans-serif;
+  --body:"Manrope",system-ui,sans-serif;
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:.95rem;padding:14px 26px;border-radius:50px;border:none;cursor:pointer;transition:.25s;letter-spacing:.01em;white-space:nowrap}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(255,122,0,.32)}
+.btn-orange:hover{background:var(--orange-deep);transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,122,0,.42)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-soft);transform:translateY(-2px)}
+.btn-ghost{background:transparent;border:2px solid currentColor}
+.btn-ghost:hover{transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--green);box-shadow:var(--shadow-sm)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.16,.84,.44,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- HEADER ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:1000;transition:.35s}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:1200px;margin:0 auto;transition:.35s}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:800;font-size:1.15rem;color:#fff;transition:.35s}
+.brand img{height:38px;width:auto;transition:.35s}
+header.scrolled{background:rgba(250,247,242,.94);backdrop-filter:blur(14px);box-shadow:0 4px 26px rgba(15,81,50,.09)}
+header.scrolled .nav{padding:10px 22px}
+header.scrolled .brand{color:var(--green)}
+header.scrolled .brand img{content:url(img/logo_dark.png);height:34px}
+header.scrolled .navlinks a{color:var(--ink)}
+.navlinks{display:flex;align-items:center;gap:32px}
+.navlinks a{font-family:var(--display);font-weight:600;font-size:.93rem;color:rgba(255,255,255,.92);position:relative;transition:.25s}
+.navlinks a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--orange);transition:.3s}
+.navlinks a:not(.btn):hover::after{width:100%}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;z-index:1100;padding:6px}
+.burger span{width:26px;height:2.6px;background:#fff;border-radius:3px;transition:.3s}
+header.scrolled .burger span{background:var(--green)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:var(--green);overflow:hidden;padding:120px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 700px at 78% 18%,rgba(255,122,0,.16),transparent 60%),radial-gradient(800px 600px at 10% 90%,rgba(22,104,63,.6),transparent 55%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;padding:8px 16px;border-radius:50px;font-family:var(--display);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:26px}
+.hero-eyebrow .pip{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,122,0,.25)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);color:#fff;font-weight:800}
+.hero h1 .o{color:var(--orange)}
+.hero p.sub{color:rgba(255,255,255,.82);font-size:clamp(1.05rem,2vw,1.22rem);margin:22px 0 34px;max-width:480px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;align-items:center;gap:22px;margin-top:40px;flex-wrap:wrap}
+.hero-trust .stars{color:var(--orange);font-size:1.05rem;letter-spacing:1px}
+.hero-trust .t{color:rgba(255,255,255,.8);font-size:.9rem}
+.hero-trust b{color:#fff}
+.status-pill{display:flex;align-items:center;gap:9px}
+.status-pill .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;position:relative}
+.status-pill .dot.open{background:#3ad36b}
+.status-pill .dot.open::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(58,211,107,.4);animation:pulse 1.8s infinite}
+.status-pill .dot.closed{background:#ff4d4d}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(2.2);opacity:0}100%{opacity:0}}
+.hero-media{position:relative}
+.hero-media .main{border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);transform:rotate(1.2deg)}
+.hero-media .main img{width:100%;height:480px;object-fit:cover}
+.hero-media .float{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;animation:bob 4s ease-in-out infinite}
+.hero-media .float.one{bottom:-22px;left:-18px}
+.hero-media .float.two{top:-20px;right:-10px;animation-delay:1.5s}
+.float .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.float .ic svg{width:22px;height:22px}
+.float b{font-family:var(--display);font-size:.95rem;display:block;line-height:1.1}
+.float small{font-size:.78rem;color:var(--ink-soft)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;color:rgba(255,255,255,.6);font-family:var(--display);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:9px}
+.scroll-cue .ms{width:20px;height:32px;border:2px solid rgba(255,255,255,.45);border-radius:11px;position:relative}
+.scroll-cue .ms::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:rgba(255,255,255,.7);border-radius:2px;animation:cue 1.6s infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}80%{opacity:0;transform:translate(-50%,9px)}}
+
+/* marquee */
+.strip{background:var(--orange);color:#fff;padding:13px 0;overflow:hidden;white-space:nowrap}
+.strip-track{display:inline-flex;gap:38px;animation:slide 28s linear infinite;font-family:var(--display);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em}
+.strip-track span{display:inline-flex;align-items:center;gap:38px}
+.strip-track i{opacity:.7;font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- SECTION HEAD ---------- */
+.sec{padding:96px 0}
+.head{max-width:660px;margin:0 auto 58px;text-align:center}
+.kicker{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;display:block}
+.head h2{font-size:clamp(2rem,4.5vw,3.1rem);color:var(--green)}
+.head p{margin-top:16px;color:var(--ink-soft);font-size:1.06rem}
+
+/* ---------- WHY ---------- */
+.why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.feat{background:#fff;border-radius:var(--r);padding:32px 26px;box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:.35s}
+.feat:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.feat .ic{width:58px;height:58px;border-radius:16px;background:rgba(255,122,0,.12);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:.35s}
+.feat:hover .ic{background:var(--orange)}
+.feat .ic svg{width:28px;height:28px;stroke:var(--orange);fill:none;stroke-width:2;transition:.35s}
+.feat:hover .ic svg{stroke:#fff}
+.feat h3{font-size:1.18rem;color:var(--green);margin-bottom:8px}
+.feat p{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- MENU ---------- */
+.menu{background:var(--cream-2)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.prod{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.prod:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.prod-img{position:relative;height:210px;overflow:hidden}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.prod:hover .prod-img img{transform:scale(1.08)}
+.prod-badge{position:absolute;top:14px;left:14px;background:var(--green);color:#fff;font-family:var(--display);font-weight:700;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:50px}
+.prod-badge.veg{background:var(--orange)}
+.prod-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.prod-body h3{font-size:1.22rem;color:var(--ink);margin-bottom:7px}
+.prod-body p{color:var(--ink-soft);font-size:.9rem;flex:1;margin-bottom:18px}
+.prod-foot{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--green)}
+.prod-foot .add{width:42px;height:42px;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.25s}
+.prod-foot .add svg{width:20px;height:20px;stroke:var(--green);stroke-width:2.4;fill:none;transition:.25s}
+.prod:hover .add{background:var(--orange);border-color:var(--orange)}
+.prod:hover .add svg{stroke:#fff}
+.menu-cta{text-align:center;margin-top:48px}
+
+/* ---------- STEPS ---------- */
+.steps{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.steps::before{content:"";position:absolute;top:-120px;right:-120px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.04)}
+.steps .head h2{color:#fff}
+.steps .head .kicker{color:var(--orange)}
+.steps .head p{color:rgba(255,255,255,.78)}
+.steprow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.step{position:relative;text-align:center}
+.step .circle{width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;transition:.35s}
+.step .circle svg{width:32px;height:32px;stroke:var(--orange);fill:none;stroke-width:2}
+.step .num{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--display);font-weight:800;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+.step h4{font-size:1.12rem;margin-bottom:7px}
+.step p{color:rgba(255,255,255,.74);font-size:.92rem;max-width:220px;margin:0 auto}
+
+/* ---------- REVIEWS ---------- */
+.reviews{background:var(--cream)}
+.rev-summary{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:46px;flex-wrap:wrap}
+.rev-summary .score{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--green)}
+.rev-summary .stars{color:var(--orange);font-size:1.3rem;letter-spacing:2px}
+.rev-summary .meta{font-size:.92rem;color:var(--ink-soft)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#fff;border-radius:var(--r);padding:30px 28px;box-shadow:var(--shadow-sm);border:1px solid var(--line);display:flex;flex-direction:column}
+.rev .stars{color:var(--orange);letter-spacing:2px;margin-bottom:14px;font-size:1.05rem}
+.rev p{color:var(--ink);font-size:.98rem;line-height:1.6;flex:1}
+.rev .who{display:flex;align-items:center;gap:13px;margin-top:22px}
+.rev .av{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.rev .who b{font-size:.96rem;display:block}
+.rev .who small{color:var(--ink-soft);font-size:.8rem}
+
+/* ---------- ABOUT ---------- */
+.about{background:var(--cream-2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text .kicker{color:var(--orange)}
+.about-text h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--green);margin-bottom:20px}
+.about-text p{color:var(--ink-soft);font-size:1.05rem;margin-bottom:18px;max-width:520px}
+.about-pills{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 30px}
+.about-pills span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:9px 16px;border-radius:50px;font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--green)}
+.about-pills span .d{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.about-media{position:relative}
+.about-media .big{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-media .big img{width:100%;height:520px;object-fit:cover}
+.about-media .small{position:absolute;bottom:-26px;left:-26px;width:200px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:5px solid #fff}
+.about-media .small img{width:100%;height:160px;object-fit:cover}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;color:#fff;text-align:center;overflow:hidden}
+.cta-bg{position:absolute;inset:0;z-index:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover}
+.cta-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,58,36,.86),rgba(10,58,36,.9))}
+.cta-inner{position:relative;z-index:2;padding:110px 0}
+.cta h2{font-size:clamp(2.1rem,5vw,3.4rem);max-width:680px;margin:0 auto 18px}
+.cta h2 .o{color:var(--orange)}
+.cta p{color:rgba(255,255,255,.84);font-size:1.1rem;max-width:480px;margin:0 auto 32px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--green-deep);color:rgba(255,255,255,.72);padding:66px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:46px}
+.foot-brand img{height:54px;margin-bottom:16px}
+.foot-brand p{font-size:.94rem;max-width:280px;color:rgba(255,255,255,.62)}
+.socials{display:flex;gap:11px;margin-top:20px}
+.socials a{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.3s}
+.socials a:hover{background:var(--orange);transform:translateY(-3px)}
+.socials svg{width:19px;height:19px;fill:#fff}
+footer h5{font-family:var(--display);font-weight:700;color:#fff;font-size:1rem;margin-bottom:18px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:11px;font-size:.93rem}
+footer ul a:hover{color:var(--orange)}
+.foot-info li{display:flex;gap:10px;align-items:flex-start}
+.foot-info svg{width:17px;height:17px;stroke:var(--orange);fill:none;stroke-width:2;flex-shrink:0;margin-top:3px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:rgba(255,255,255,.5)}
+
+/* sticky mobile order bar */
+.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:900;background:#fff;box-shadow:0 -6px 24px rgba(15,81,50,.14);padding:12px 16px;gap:12px;align-items:center}
+.mobile-bar .info{flex:1}
+.mobile-bar .info b{font-family:var(--display);color:var(--green);display:block;font-size:.92rem}
+.mobile-bar .info small{color:var(--ink-soft);font-size:.76rem}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1000px){
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .steprow{grid-template-columns:repeat(2,1fr);gap:36px 24px}
+  .rev-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:46px}
+  .hero-media{max-width:480px;margin:0 auto;width:100%}
+  .hero-media .main img{height:360px}
+  .about-grid{grid-template-columns:1fr;gap:50px}
+  .about-media .big img{height:400px}
+}
+@media(max-width:680px){
+  .nav{padding:14px 18px}
+  .burger{display:flex}
+  .navlinks{position:fixed;inset:0 0 0 auto;width:80%;max-width:320px;background:var(--green);flex-direction:column;justify-content:center;align-items:flex-start;gap:28px;padding:40px;transform:translateX(100%);transition:.4s;box-shadow:-12px 0 40px rgba(0,0,0,.2)}
+  .navlinks.open{transform:translateX(0)}
+  .navlinks a{color:#fff!important;font-size:1.2rem}
+  header.scrolled .navlinks a{color:#fff!important}
+  .burger.x span{background:#fff!important}
+  .burger.x span:nth-child(1){transform:translateY(7.6px) rotate(45deg)}
+  .burger.x span:nth-child(2){opacity:0}
+  .burger.x span:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+  .sec{padding:66px 0}
+  .why-grid,.prod-grid,.steprow,.foot-grid{grid-template-columns:1fr}
+  .about-media .small{width:140px;left:-12px;bottom:-18px}
+  .mobile-bar{display:flex}
+  body{padding-bottom:74px}
+  .cta-inner{padding:80px 0}
+  .hero{padding-bottom:90px}
+  .hero h1{font-size:2.4rem;line-height:1.06}
+  .hero p.sub{font-size:1.02rem;margin:18px 0 28px}
+  .head h2{font-size:1.7rem}
+  .about-text h2{font-size:1.7rem}
+  .cta h2{font-size:1.85rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <nav class="nav">
+    <a href="#top" class="brand"><img src="img/logo_white.png" alt="Burrito Brothers"></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#top">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#over">Over ons</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="menu.html" class="btn btn-orange">Bestel nu</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu openen"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><span class="pip"></span>Ready to roll · Leeuwarden</span>
+      <h1>Verse burrito's,<br>snel <span class="o">bij jou</span> bezorgd</h1>
+      <p class="sub">Dagelijks bereid met verse ingrediënten en boordevol smaak. Bezorgen of afhalen — jij kiest.</p>
+      <div class="hero-cta">
+        <a href="menu.html" class="btn btn-orange">Bestel nu →</a>
+        <a href="#menu" class="btn btn-ghost" style="color:#fff">Bekijk menu</a>
+      </div>
+      <div class="hero-trust">
+        <div>
+          <div class="stars">★★★★☆</div>
+          <div class="t"><b>4,2</b> uit 146 Google reviews</div>
+        </div>
+        <div class="status-pill" id="statusPill" style="border-left:1px solid rgba(255,255,255,.2);padding-left:22px">
+          <span class="dot" id="statusDot"></span>
+          <span class="t" id="statusText">Status laden…</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media reveal in">
+      <div class="main"><img src="img/trio_burger.jpg" alt="Burrito, burger en bowl van Burrito Brothers" fetchpriority="high"></div>
+      <div class="float one">
+        <span class="ic" style="background:rgba(255,122,0,.14)"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A00" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg></span>
+        <div><b>100% vers</b><small>Elke dag bereid</small></div>
+      </div>
+      <div class="float two">
+        <span class="ic" style="background:rgba(15,81,50,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#0F5132" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><b>Snel bezorgd</b><small>Of zelf afhalen</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="ms"></div>Scroll</div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Burrito's <i>✦</i> Build your bowl <i>✦</i> Classic burgers <i>✦</i> Vegan friendly <i>✦</i> Vers bereid <i>✦</i> Studentenkorting 10% <i>✦</i> Catering <i>✦</i></span>
+    <span>Burrito's <i>✦</i> Build your bowl <i>✦</i> Classic burgers <i>✦</i> Vegan friendly <i>✦</i> Vers bereid <i>✦</i> Studentenkorting 10% <i>✦</i> Catering <i>✦</i></span>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="sec why">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Waarom Burrito Brothers</span>
+      <h2>Lekker eten zonder gedoe</h2>
+      <p>Verse ingrediënten, eerlijke porties en een team dat 'm met liefde voor je rolt.</p>
+    </div>
+    <div class="why-grid">
+      <div class="feat reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2C7 7 7 12 7 14a5 5 0 0010 0c0-2 0-7-5-12z"/></svg></div>
+        <h3>Verse ingrediënten</h3>
+        <p>Elke dag vers gesneden groenten, verse tortilla's en huisgemaakte sauzen.</p>
+      </div>
+      <div class="feat reveal" style="transition-delay:.08s">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 13h11V6H3zM14 9h4l3 4v3h-7zM6.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg></div>
+        <h3>Snelle bezorging</h3>
+        <p>Warm en op tijd bij je thuis, op werk of in het park. Of haal 'm zelf op.</p>
+      </div>
+      <div class="feat reveal" style="transition-delay:.16s">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+        <h3>Honderden reviews</h3>
+        <p>4,2 sterren op Google. Onze gasten komen keer op keer terug voor meer.</p>
+      </div>
+      <div class="feat reveal" style="transition-delay:.24s">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8.5 14c-2 0-3.5-1.5-3.5-3.5C5 8 7 6 8 3c1 3 3 5 3 7.5C11 12.5 10 14 8.5 14zM16 20c-2.5 0-4.5-2-4.5-4.5 0-2 1.5-4 3-6 1.5 2.5 4 4.5 4 7.5 0 1.7-1 3-2.5 3z"/></svg></div>
+        <h3>Dagelijks vers bereid</h3>
+        <p>Niks uit de magnetron. Alles wordt à la minute voor je klaargemaakt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="sec menu" id="menu">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Onze toppers</span>
+      <h2>Populaire keuzes</h2>
+      <p>Van royaal gevulde burrito's tot frisse bowls en stevige burgers. Voor vlees, veggie én vegan.</p>
+    </div>
+    <div class="prod-grid">
+      <article class="prod reveal">
+        <div class="prod-img"><span class="prod-badge">Bestseller</span><img src="img/burrito_handen.jpg" alt="Classic chicken burrito"></div>
+        <div class="prod-body">
+          <h3>Classic Burrito</h3>
+          <p>Verse tortilla, rijst, pulled chicken, kaas, mais, salsa en huissaus.</p>
+          <div class="prod-foot"><span class="prod-price">€9,75</span><a href="menu.html" class="add" aria-label="Bestellen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a></div>
+        </div>
+      </article>
+      <article class="prod reveal" style="transition-delay:.08s">
+        <div class="prod-img"><span class="prod-badge veg">Healthy</span><img src="img/bowl_box.jpg" alt="Build your own bowl met kip"></div>
+        <div class="prod-body">
+          <h3>Build Your Bowl</h3>
+          <p>Stel je eigen bowl samen: vol proteïne, verse groenten en guacamole.</p>
+          <div class="prod-foot"><span class="prod-price">€9,25</span><a href="menu.html" class="add" aria-label="Bestellen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a></div>
+        </div>
+      </article>
+      <article class="prod reveal" style="transition-delay:.16s">
+        <div class="prod-img"><span class="prod-badge">Stevig</span><img src="img/trio_full.jpg" alt="Pulled chicken burger met guacamole"></div>
+        <div class="prod-body">
+          <h3>Classic Burger</h3>
+          <p>Verse bun, sappige patty, guacamole en knapperige sla. Met wedges.</p>
+          <div class="prod-foot"><span class="prod-price">€8,95</span><a href="menu.html" class="add" aria-label="Bestellen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a></div>
+        </div>
+      </article>
+      <article class="prod reveal" style="transition-delay:.24s">
+        <div class="prod-img"><span class="prod-badge veg">100% Vegan</span><img src="img/burrito_stapel.jpg" alt="Vegan burrito's"></div>
+        <div class="prod-body">
+          <h3>Vegan Burrito</h3>
+          <p>Plantaardig en boordevol smaak. Net zo royaal gevuld als het origineel.</p>
+          <div class="prod-foot"><span class="prod-price">€9,75</span><a href="menu.html" class="add" aria-label="Bestellen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+    <div class="menu-cta reveal">
+      <a href="menu.html" class="btn btn-green">Bekijk de hele menukaart →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="sec steps">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Zo simpel werkt het</span>
+      <h2>In vier stappen aan tafel</h2>
+    </div>
+    <div class="steprow">
+      <div class="step reveal">
+        <div class="circle"><span class="num">1</span><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
+        <h4>Kies je burrito</h4>
+        <p>Blader door het menu en stel 'm samen naar smaak.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:.08s">
+        <div class="circle"><span class="num">2</span><svg viewBox="0 0 24 24"><path d="M6 2l1 5h12l-1.5 8H8L6 2zM6 7H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div>
+        <h4>Plaats je bestelling</h4>
+        <p>Online besteld in minder dan twee minuten.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:.16s">
+        <div class="circle"><span class="num">3</span><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0116 0M2 11h20M7 11v-1a5 5 0 0110 0v1"/></svg></div>
+        <h4>Wij maken alles vers</h4>
+        <p>À la minute gerold met verse ingrediënten.</p>
+      </div>
+      <div class="step reveal" style="transition-delay:.24s">
+        <div class="circle"><span class="num">4</span><svg viewBox="0 0 24 24"><path d="M12 2C7 7 7 12 7 14a5 5 0 0010 0c0-2 0-7-5-12z"/></svg></div>
+        <h4>Geniet ervan</h4>
+        <p>Bezorgd of afgehaald — smakelijk eten!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="kicker">Beoordelingen</span>
+      <h2>Wat onze gasten zeggen</h2>
+    </div>
+    <div class="rev-summary reveal">
+      <span class="score">4,2</span>
+      <div><div class="stars">★★★★☆</div><div class="meta">Gebaseerd op 146 Google reviews</div></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Food that feels like a nice warm hug. The staff were incredibly nice and welcoming and we had the best burrito ever!"</p>
+        <div class="who"><div class="av">S</div><div><b>struppi strupp</b><small>Google review</small></div></div>
+      </div>
+      <div class="rev reveal" style="transition-delay:.08s">
+        <div class="stars">★★★★★</div>
+        <p>"Finally, a burrito with a REAL tortilla. This scratched an itch I'd had for years since leaving the U.S. Delicious dinner!"</p>
+        <div class="who"><div class="av">K</div><div><b>Kelsey Burnette</b><small>Local Guide · Google</small></div></div>
+      </div>
+      <div class="rev reveal" style="transition-delay:.16s">
+        <div class="stars">★★★★★</div>
+        <p>"Super tasty vegan options and great service! I order from Burrito Brothers regularly. Awesome!"</p>
+        <div class="who"><div class="av">J</div><div><b>Jessica Hoekstra</b><small>Google review</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec about" id="over">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="kicker">Over ons</span>
+      <h2>Vers, eerlijk & vol smaak</h2>
+      <p>Burrito Brothers is hét afhaal- en bezorgrestaurant in het hart van Leeuwarden. Aan de Kelders 27 rollen wij elke dag de lekkerste burrito's — met de meest verse ingrediënten, en dat proef je.</p>
+      <p>Vlees, vegetarisch of volledig vegan: bij ons eet iedereen mee. Een jong, gezellig team dat met liefde en vakmanschap jouw maaltijd klaarmaakt.</p>
+      <div class="about-pills">
+        <span><span class="d"></span>Versheid</span>
+        <span><span class="d"></span>Kwaliteit</span>
+        <span><span class="d"></span>Ambacht</span>
+        <span><span class="d"></span>Smaak</span>
+      </div>
+      <a href="#contact" class="btn btn-orange">Kom langs →</a>
+    </div>
+    <div class="about-media reveal">
+      <div class="big"><img src="img/team.jpg" alt="Het team van Burrito Brothers"></div>
+      <div class="small"><img src="img/burrito_gemaakt.jpg" alt="Burrito wordt vers gemaakt"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"><img src="img/burrito_handen.jpg" alt=""></div>
+  <div class="cta-inner wrap">
+    <h2 class="reveal">Klaar voor jouw <span class="o">perfecte burrito?</span></h2>
+    <p class="reveal">Bestel online en laat 'm bezorgen, of haal 'm gezellig op aan de Kelders.</p>
+    <a href="menu.html" class="btn btn-orange reveal" style="font-size:1.05rem;padding:16px 34px">Bestel nu →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="img/logo_white.png" alt="Burrito Brothers">
+        <p>Hét bezorg- en afhaalrestaurant in het centrum van Leeuwarden. Vers, voedzaam en altijd feest.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/burritobrothers.nl/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.16 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.16 8.8 2.16 12 2.16zm0 1.62c-3.15 0-3.5 0-4.74.07-.9.04-1.38.19-1.7.31-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.32-.27.8-.31 1.7-.06 1.24-.07 1.6-.07 4.74s0 3.5.07 4.74c.04.9.19 1.38.31 1.7.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.12.8.27 1.7.31 1.24.06 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.19 1.7-.31.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.32.27-.8.31-1.7.06-1.24.07-1.6.07-4.74s0-3.5-.07-4.74c-.04-.9-.19-1.38-.31-1.7a2.86 2.86 0 00-.69-1.06 2.86 2.86 0 00-1.06-.69c-.32-.12-.8-.27-1.7-.31-1.24-.06-1.6-.07-4.74-.07zm0 2.76a5.3 5.3 0 110 10.6 5.3 5.3 0 010-10.6zm0 1.62a3.68 3.68 0 100 7.36 3.68 3.68 0 000-7.36zm5.49-.94a1.24 1.24 0 110 2.48 1.24 1.24 0 010-2.48z"/></svg></a>
+          <a href="https://www.tiktok.com/@burritobrothers.nl" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82a4.28 4.28 0 01-1.06-2.82h-3.2v12.9a2.45 2.45 0 01-2.45 2.34 2.45 2.45 0 01-.94-4.71V10.2a5.62 5.62 0 00-4.66 5.53A5.62 5.62 0 009.9 21.35a5.62 5.62 0 005.62-5.62V9.01a7.46 7.46 0 004.36 1.4V7.2a4.28 4.28 0 01-3.28-1.38z"/></svg></a>
+          <a href="https://nl.linkedin.com/company/burritobrothers" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Menu</h5>
+        <ul>
+          <li><a href="menu.html">Burrito's</a></li>
+          <li><a href="menu.html">Bowls</a></li>
+          <li><a href="menu.html">Burgers</a></li>
+          <li><a href="allergenen.html">Allergenen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Info</h5>
+        <ul>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="vacatures.html">Vacatures</a></li>
+          <li><a href="creators-club.html">Creators Club</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Bezoek ons</h5>
+        <ul class="foot-info">
+          <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Kelders 27, 8911 JD Leeuwarden</span></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b style="color:#fff">Openingstijden</b><br>Elke dag · 16:00 – 20:30</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 13h11V6H3zM14 9h4l3 4v3h-7zM6.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg><span><b style="color:#fff">Bezorgtijden</b><br>Elke dag · 16:35 – 20:30</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg><span><a href="tel:0588443546">058 - 844 35 46</a></span></li>
+        </ul>
+        <div id="footStatus" style="display:inline-flex;align-items:center;gap:9px;margin-top:14px;background:rgba(255,255,255,.06);padding:9px 15px;border-radius:50px">
+          <span class="dot" id="footDot" style="width:9px;height:9px;border-radius:50%"></span>
+          <span id="footText" style="font-family:var(--display);font-weight:600;font-size:.85rem;color:#fff"></span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Burrito Brothers · Leeuwarden</span>
+      <span>Demo-ontwerp door Klik Klant</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mobile-bar">
+  <div class="info"><b>Burrito Brothers</b><small id="mobStatus">Elke dag · 16:00 – 20:30</small></div>
+  <a href="menu.html" class="btn btn-orange">Bestel nu →</a>
+</div>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+const burger=document.getElementById('burger'),nav=document.getElementById('navlinks');
+burger.addEventListener('click',()=>{nav.classList.toggle('open');burger.classList.toggle('x')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.classList.remove('x')}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---- Live open/dicht status ----
+// Winkel: 16:00-20:30 elke dag. Bezorging: 16:35-20:30 elke dag.
+function timeStatus(){
+  const now=new Date();
+  const mins=now.getHours()*60+now.getMinutes();
+  const open=16*60, close=20*60+30, delivOpen=16*60+35;
+  const isOpen=mins>=open&&mins<close;
+  const canDeliver=mins>=delivOpen&&mins<close;
+  let label, sub;
+  if(isOpen){
+    label = canDeliver ? "Nu open · we bezorgen" : "Nu open · afhalen";
+    sub = "Sluit om 20:30";
+  }else{
+    label = "Nu gesloten";
+    sub = mins<open ? "Opent vandaag om 16:00" : "Opent morgen om 16:00";
+  }
+  return {isOpen,label,sub};
+}
+function applyStatus(){
+  const s=timeStatus();
+  const dot=document.getElementById('statusDot'),txt=document.getElementById('statusText');
+  if(dot){dot.className='dot '+(s.isOpen?'open':'closed');txt.innerHTML='<b>'+s.label+'</b> · '+s.sub;}
+  const fd=document.getElementById('footDot'),ft=document.getElementById('footText');
+  if(fd){fd.style.background=s.isOpen?'#3ad36b':'#ff4d4d';ft.textContent=s.label;}
+  const mob=document.getElementById('mobStatus');
+  if(mob){mob.textContent=s.isOpen?(s.label):(s.label+' · '+s.sub);}
+}
+applyStatus();
+setInterval(applyStatus,30000);
+</script>
+</body>
+</html>

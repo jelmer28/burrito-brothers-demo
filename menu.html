@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — Burrito Brothers · Leeuwarden</title>
+<meta name="description" content="Bekijk het volledige menu van Burrito Brothers: burrito's, bowls, burgers, burriquitas, quesadilla's, sides, desserts en drinks. Bestel online in Leeuwarden.">
+<meta name="theme-color" content="#0F5132">
+<link rel="icon" type="image/png" href="img/logo_dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0F5132;--green-deep:#0a3a24;--green-soft:#16683f;
+  --cream:#FAF7F2;--cream-2:#f1ece3;--orange:#FF7A00;--orange-deep:#e66e00;
+  --ink:#1a1a1a;--ink-soft:#5a5a55;--line:rgba(15,81,50,.12);
+  --shadow-sm:0 4px 18px rgba(15,81,50,.07);--shadow:0 14px 40px rgba(15,81,50,.12);--shadow-lg:0 26px 60px rgba(15,81,50,.18);
+  --display:"Sora",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif;--r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:.92rem;padding:13px 24px;border-radius:50px;border:none;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(255,122,0,.32)}
+.btn-orange:hover{background:var(--orange-deep);transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-soft)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:var(--green);box-shadow:0 4px 26px rgba(15,81,50,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:34px}
+.navlinks{display:flex;align-items:center;gap:28px}
+.navlinks a{font-family:var(--display);font-weight:600;font-size:.92rem;color:rgba(255,255,255,.92);transition:.2s}
+.navlinks a:hover{color:#fff}
+.cart-btn{position:relative;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s}
+.cart-btn:hover{background:var(--orange);border-color:var(--orange)}
+.cart-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.cart-count{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;background:var(--orange);color:#fff;border-radius:50px;font-family:var(--display);font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--green);transform:scale(0);transition:.25s}
+.cart-count.show{transform:scale(1)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:25px;height:2.6px;background:#fff;border-radius:3px;transition:.3s}
+
+/* HERO STRIP */
+.menu-hero{background:var(--green);color:#fff;padding:38px 0 30px;position:relative;overflow:hidden}
+.menu-hero::before{content:"";position:absolute;top:-90px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,122,0,.12)}
+.menu-hero h1{font-size:clamp(2rem,5vw,3rem);position:relative}
+.menu-hero p{color:rgba(255,255,255,.8);margin-top:8px;position:relative}
+.status-banner{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:9px 18px;border-radius:50px;margin-top:18px;position:relative}
+.status-banner .dot{width:10px;height:10px;border-radius:50%;position:relative}
+.status-banner .dot.open{background:#3ad36b}
+.status-banner .dot.open::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(58,211,107,.4);animation:pulse 1.8s infinite}
+.status-banner .dot.closed{background:#ff4d4d}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(2.2);opacity:0}100%{opacity:0}}
+.status-banner span.txt{font-family:var(--display);font-weight:600;font-size:.9rem}
+
+/* CATEGORY TABS */
+.tabs-wrap{position:sticky;top:70px;z-index:900;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(15,81,50,.04)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 22px;max-width:1180px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;font-family:var(--display);font-weight:600;font-size:.88rem;padding:9px 18px;border-radius:50px;background:#fff;border:1px solid var(--line);color:var(--ink-soft);cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--orange);color:var(--orange)}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 340px;gap:36px;padding:40px 0 80px;align-items:start}
+.cat{margin-bottom:44px;scroll-margin-top:140px}
+.cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.cat-head h2{font-size:1.7rem;color:var(--green)}
+.cat-note{color:var(--ink-soft);font-size:.9rem;margin-bottom:20px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.item{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:18px;display:flex;gap:14px;transition:.25s;position:relative}
+.item:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.item.full{grid-column:1/-1}
+.item-info{flex:1;min-width:0}
+.item-info h3{font-size:1.05rem;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--display);font-weight:700;font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:50px;color:#fff}
+.tag.veg{background:var(--orange)}.tag.vegan{background:var(--green-soft)}.tag.sold{background:#b33}.tag.deal{background:#c9302c}
+.item-info p{color:var(--ink-soft);font-size:.84rem;line-height:1.45;margin-bottom:10px}
+.item-foot{display:flex;align-items:center;gap:10px}
+.price{font-family:var(--display);font-weight:800;font-size:1.08rem;color:var(--green)}
+.price .old{font-family:var(--body);font-weight:500;font-size:.82rem;color:var(--ink-soft);text-decoration:line-through;margin-left:6px}
+.add-btn{margin-left:auto;width:38px;height:38px;border-radius:50%;background:var(--cream);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex-shrink:0}
+.add-btn svg{width:19px;height:19px;stroke:var(--green);stroke-width:2.6;fill:none;transition:.2s}
+.add-btn:hover{background:var(--orange);border-color:var(--orange)}
+.add-btn:hover svg{stroke:#fff}
+.add-btn:disabled{opacity:.4;cursor:not-allowed}
+.add-btn.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+
+/* CART (desktop sidebar) */
+.cart{position:sticky;top:140px;background:#fff;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.cart-top{background:var(--green);color:#fff;padding:20px 22px}
+.cart-top h3{font-size:1.2rem;display:flex;align-items:center;gap:10px}
+.cart-top small{color:rgba(255,255,255,.75);font-size:.84rem}
+.cart-body{max-height:46vh;overflow-y:auto;padding:8px 0}
+.empty{text-align:center;padding:40px 24px;color:var(--ink-soft)}
+.empty svg{width:46px;height:46px;stroke:var(--line);fill:none;stroke-width:1.5;margin:0 auto 12px}
+.empty p{font-size:.9rem}
+.ci{display:flex;align-items:center;gap:12px;padding:13px 22px;border-bottom:1px solid var(--line)}
+.ci:last-child{border-bottom:none}
+.ci-info{flex:1;min-width:0}
+.ci-info b{font-family:var(--display);font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-info span{color:var(--ink-soft);font-size:.82rem}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--cream);cursor:pointer;font-size:1rem;line-height:1;color:var(--green);display:flex;align-items:center;justify-content:center;transition:.2s}
+.qty button:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.qty b{font-family:var(--display);min-width:18px;text-align:center;font-size:.92rem}
+.cart-foot{padding:18px 22px;border-top:1px solid var(--line);background:var(--cream)}
+.row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--ink-soft);margin-bottom:7px}
+.row.total{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--green);margin:12px 0 16px}
+.cart-foot .btn{width:100%;justify-content:center}
+.min-note{font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:10px}
+
+/* overlay + drawer for mobile */
+.overlay{position:fixed;inset:0;background:rgba(10,30,20,.5);z-index:1190;opacity:0;visibility:hidden;transition:.3s}
+.overlay.show{opacity:1;visibility:visible}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:13px 24px;border-radius:50px;font-family:var(--display);font-weight:600;font-size:.9rem;box-shadow:var(--shadow-lg);z-index:1300;opacity:0;transition:.35s;display:flex;align-items:center;gap:9px}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast svg{width:18px;height:18px;stroke:#3ad36b;fill:none;stroke-width:2.5}
+
+footer{background:var(--green-deep);color:rgba(255,255,255,.6);text-align:center;padding:28px;font-size:.85rem}
+footer a{color:rgba(255,255,255,.75)}
+
+@media(max-width:880px){
+  .layout{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .burger{display:flex}
+  /* cart becomes a drawer */
+  .cart{position:fixed;top:0;right:0;height:100dvh;width:88%;max-width:380px;border-radius:0;z-index:1200;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+  .cart.open{transform:translateX(0)}
+  .cart-body{max-height:none;flex:1}
+  .cart-close{display:flex!important}
+}
+@media(max-width:560px){
+  .items{grid-template-columns:1fr}
+  .tabs-wrap{top:62px}
+  .cat{scroll-margin-top:130px}
+  .menu-hero{padding:30px 0 26px}
+  .menu-hero h1{font-size:1.85rem}
+  .menu-hero p{font-size:.95rem}
+  .cat-head h2{font-size:1.3rem}
+}
+.cart-close{display:none;position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);border:none;color:#fff;cursor:pointer;align-items:center;justify-content:center;font-size:1.2rem}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><img src="img/logo_white.png" alt="Burrito Brothers"></a>
+    <div class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#over">Over ons</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <button class="cart-btn" id="cartBtn" aria-label="Winkelmandje">
+        <svg viewBox="0 0 24 24"><path d="M6 2l1.5 5h11L20 7M3 4h2l2.5 11h10l2-8H6.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="menu-hero">
+  <div class="wrap">
+    <h1>Onze menukaart</h1>
+    <p>Bomvol verse ingrediënten — voor vlees, veggie én vegan.</p>
+    <div class="status-banner" id="statusBanner">
+      <span class="dot" id="statusDot"></span>
+      <span class="txt" id="statusText">Status laden…</span>
+    </div>
+  </div>
+</section>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<!-- LAYOUT -->
+<div class="wrap layout">
+  <div id="menuRoot"></div>
+
+  <!-- CART -->
+  <aside class="cart" id="cart">
+    <button class="cart-close" id="cartClose" aria-label="Sluiten">✕</button>
+    <div class="cart-top">
+      <h3><svg style="width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2" viewBox="0 0 24 24"><path d="M6 2l1.5 5h11L20 7M3 4h2l2.5 11h10l2-8H6.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg> Jouw bestelling</h3>
+      <small id="cartSub">Nog niks toegevoegd</small>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="empty" id="cartEmpty">
+        <svg viewBox="0 0 24 24"><path d="M6 2l1.5 5h11L20 7M3 4h2l2.5 11h10l2-8H6.5"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <p>Je mandje is nog leeg.<br>Voeg iets lekkers toe!</p>
+      </div>
+    </div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="row"><span>Subtotaal</span><span id="sub">€0,00</span></div>
+      <div class="row"><span>Bezorgkosten</span><span id="deliv">€2,50</span></div>
+      <div class="row total"><span>Totaal</span><span id="tot">€0,00</span></div>
+      <button class="btn btn-orange" id="checkout">Afrekenen →</button>
+      <p class="min-note">Demo — dit is een voorbeeldbestelsysteem</p>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span id="toastText">Toegevoegd</span></div>
+
+<footer>
+  © 2026 Burrito Brothers · Kelders 27, Leeuwarden · <a href="index.html">Terug naar home</a><br>
+  <span style="opacity:.6">Demo-ontwerp door Klik Klant</span>
+</footer>
+
+<script>
+// ---------- MENU DATA ----------
+const MENU=[
+ {id:"menus",name:"Menu's",note:"Inclusief bijgerecht en drankje naar keuze",items:[
+   {n:"Burrito Menu",d:"Burrito + bijgerecht + drankje naar keuze",p:16.00},
+   {n:"Burger Menu",d:"Burger + bijgerecht + drankje naar keuze",p:16.00},
+   {n:"Bowl Menu",d:"Bowl + bijgerecht + drankje naar keuze",p:18.00},
+ ]},
+ {id:"byo",name:"Build Your Own",note:"Stel 'm helemaal samen naar smaak",items:[
+   {n:"Burrito",d:"Build your own burrito",p:12.90},
+   {n:"Bowl",d:"Build your own bowl",p:13.90},
+   {n:"Meatlovers Burrito",d:"Build your own burrito met dubbele portie vlees/vega",p:15.40},
+   {n:"Burger",d:"Build your own (vega) burger",p:12.20},
+ ]},
+ {id:"burritos",name:"Burrito's",note:"Maaltijdburrito's bomvol verse ingrediënten, lauwwarm geserveerd",items:[
+   {n:"Classic Burrito",d:"Tarwe tortilla, sla, pico de gallo, maïs, zwarte bonen, kaas, rijst, kip, smokey chipotle mayo (licht pittig)",p:9.52,old:11.90,tag:"deal"},
+   {n:"Brothers Burrito",d:"Volkoren tortilla, sla, pico de gallo, wortel, witte kool, mango, rijst, pulled chicken, sriracha mayo",p:10.32,old:12.90,tag:"deal"},
+   {n:"BBQ Beef Burrito",d:"Tarwe tortilla, sla, pico de gallo, paprika, zwarte bonen, kaas, rijst, bbq beef, bbq tomatensalsa, crème fraiche",p:10.72,old:13.40,tag:"deal"},
+   {n:"Power Burrito",d:"Tarwe tortilla, sla, pico de gallo, wortel, zwarte bonen, rijst, bbq beef, kip, knoflook & sriracha mayo",p:12.32,old:15.40,tag:"deal"},
+   {n:"Vegan Garlic Burrito",d:"Volkoren tortilla, sla, pico de gallo, paprika, maïs, guacamole, rijst, veganistische kip, vegan knoflook mayo",p:10.24,old:12.80,tag:"vegan"},
+   {n:"Plant Burrito",d:"Volkoren tortilla, sla, pico de gallo, wortel, witte kool, guacamole, rijst, pulled jackfruit, vegan sriracha mayo",p:9.84,old:12.30,tag:"vegan"},
+ ]},
+ {id:"bowls",name:"Bowls",note:"Bowls bomvol verse ingrediënten, lauwwarm geserveerd",items:[
+   {n:"Classic Bowl",d:"Sla, rijst, pico de gallo, maïs, zwarte bonen, kaas, kip, smokey chipotle mayo (licht pittig)",p:12.90},
+   {n:"Brothers Bowl",d:"Sla, rijst, pico de gallo, wortel, witte kool, mango, pulled chicken, sriracha mayo",p:14.10},
+   {n:"BBQ Beef Bowl",d:"Sla, rijst, pico de gallo, paprika, zwarte bonen, kaas, bbq beef, bbq tomatensalsa, crème fraiche",p:14.60},
+   {n:"Power Bowl",d:"Sla, rijst, pico de gallo, wortel, zwarte bonen, bbq beef, kip, knoflook & sriracha mayo",p:16.40},
+   {n:"Vegan Garlic Bowl",d:"Sla, rijst, pico de gallo, paprika, maïs, guacamole, veganistische kip, vegan knoflook mayo",p:14.30,tag:"vegan"},
+   {n:"Plant Bowl",d:"Sla, rijst, pico de gallo, wortel, witte kool, guacamole, pulled jackfruit, vegan sriracha mayo",p:13.80,tag:"vegan"},
+ ]},
+ {id:"burgers",name:"Burgers",note:"Runderburgers medium gebakken",items:[
+   {n:"Classic Burger",d:"Brioche bun, sla, augurk, tomaat, medium runderburger, cheddar, bacon, smokey chipotle mayo",p:12.20},
+   {n:"Pulled Chicken Burger",d:"Brioche bun, sla, tomaat, pulled chicken, cheddar, gebakken uitjes, guacamole, spicy sriracha",p:12.20},
+   {n:"Vega Burger",d:"Brioche bun, sla, tomaat, augurk, vega burger, cheddar, vegan smokey chipotle mayo",p:12.20,tag:"veg"},
+   {n:"Burger Bowl",d:"Sla, rijst, pico de gallo, augurk, wortel, dressing, runderburger, cheddar, bacon, uitjes, truffelmayo",p:14.70},
+   {n:"Vega Burger Bowl",d:"Sla, rijst, pico de gallo, wortel, augurk, dressing, Beyond Meat burger, cheddar, uitjes, truffelmayo",p:14.70,tag:"veg"},
+ ]},
+ {id:"burriquitas",name:"Burriquitas",note:"Signature burrito's in kleiner jasje (25cm), zonder rijst",items:[
+   {n:"Classic Burriquita",d:"Tarwe tortilla, sla, pico de gallo, maïs, zwarte bonen, kaas, kip, smokey chipotle mayo",p:9.95},
+   {n:"Brothers Burriquita",d:"Volkoren tortilla, sla, pico de gallo, wortel, witte kool, mango, pulled chicken, sriracha mayo",p:10.95},
+   {n:"BBQ Beef Burriquita",d:"Tarwe tortilla, sla, pico de gallo, paprika, zwarte bonen, kaas, bbq beef, bbq tomatensalsa, crème fraiche",p:11.25},
+   {n:"Power Burriquita",d:"Tarwe tortilla, sla, pico de gallo, wortel, zwarte bonen, bbq beef, kip, knoflook & sriracha mayo",p:12.95},
+   {n:"Vegan Garlic Burriquita",d:"Tarwe tortilla, sla, pico de gallo, paprika, maïs, guacamole, veganistische kip, vegan knoflook mayo",p:10.95,tag:"vegan"},
+   {n:"Plant Burriquita",d:"Tarwe tortilla, sla, pico de gallo, wortel, witte kool, guacamole, pulled jackfruit, vegan sriracha mayo",p:10.95,tag:"vegan"},
+ ]},
+ {id:"quesadillas",name:"Quesadilla's",note:"Heerlijke tortillasnacks",items:[
+   {n:"Quesadilla met Dip",d:"Quesadilla met een dip naar keuze",p:4.60},
+   {n:"Quesadilla Pulled Chicken",d:"Kaas, maïs en pulled chicken",p:4.00},
+   {n:"Quesadilla Plant",d:"Pico de gallo, maïs en pulled jackfruit",p:4.00,tag:"vegan"},
+   {n:"Quesadilla Chicken",d:"Kaas, kip en maïs",p:4.00},
+   {n:"Quesadilla BBQ Beef",d:"Kaas, bbq beef en paprika",p:4.00},
+ ]},
+ {id:"sides",name:"Sides",note:"",items:[
+   {n:"Tortilla Chips met Dip",d:"Zakje tortilla chips met dip naar keuze",p:3.00},
+   {n:"Tortilla Chips",d:"Zakje tortilla chips",p:2.00},
+   {n:"Aardappel Wedges met Dip",d:"Gebakken wedges in rozemarijn (niet gefrituurd) + dip",p:3.25},
+   {n:"Aardappel Wedges",d:"Gebakken wedges in rozemarijn (niet gefrituurd)",p:2.50},
+   {n:"Frisse Salade",d:"Sla, wortel, kool, paprika, rode ui, mango, sinaasappel-limoendressing",p:2.50},
+   {n:"Guacamole",d:"Huisgemaakt: avocado, jalapeño, limoen, zout",p:2.00},
+   {n:"Pico de Gallo los",d:"Huisgemaakt: tomaat, rode ui, limoen",p:2.00},
+   {n:"Verse Fruitsalade",d:"Mix van vers fruit",p:4.50,sold:true},
+ ]},
+ {id:"sauces",name:"Sausjes",note:"Huisgemaakt",items:[
+   {n:"Smokey Chipotle Mayo",d:"Vegan mayo, chipotle, gerookte paprika, limoen",p:1.00},
+   {n:"Sriracha Mayo",d:"Vegan mayo, sriracha",p:1.00},
+   {n:"Knoflook Mayo",d:"Vegan mayo, knoflook, limoen",p:1.00},
+   {n:"Barbecue Tomaat Salsa",d:"Geroosterde tomaat, chipotle, knoflook, bbq saus",p:1.00},
+   {n:"Crème Fraiche",d:"Lekker fris om in te dippen",p:1.00},
+   {n:"Truffel Mayo",d:"Lekker om in te dippen",p:1.50},
+ ]},
+ {id:"desserts",name:"Desserts",note:"",items:[
+   {n:"Pecan Caramel Brownie Fudge",d:"Smeuïge brownie met caramel en pecannoten",p:4.00},
+   {n:"Lemon Cheesecake",d:"Cheesecake met lemon curd",p:4.00},
+   {n:"Vegan Orange Brownie",d:"Smeuïge brownie met een vleugje sinaasappel",p:4.50,tag:"vegan"},
+   {n:"Dubai Gold Gebak",d:"Luxe gebakje: chocoladebodem, pistache en gouden crunch",p:4.50},
+ ]},
+ {id:"drinks",name:"Drinks",note:"",items:[
+   {n:"Coca-Cola",d:"330ml",p:2.60},
+   {n:"Coca-Cola Zero Sugar",d:"330ml",p:2.60},
+   {n:"Coca-Cola Vanille",d:"330ml",p:2.85},
+   {n:"Fanta Orange",d:"330ml",p:2.60},
+   {n:"Fanta Cassis",d:"330ml",p:2.60},
+   {n:"Lipton Ice Tea Regular",d:"330ml",p:2.60},
+   {n:"Lipton Ice Tea Green",d:"330ml",p:2.60},
+   {n:"Spa Blauw",d:"0,5l koolzuurvrij mineraalwater",p:2.50},
+   {n:"Spa Rood",d:"0,5l bruisend mineraalwater",p:2.50},
+   {n:"Capri-Sun Orange",d:"200ml",p:1.75},
+   {n:"Schulp Sinaasappelsap bio",d:"20cl",p:2.70,old:3.60,tag:"deal"},
+   {n:"Schulp Appel-vlierbessensap",d:"20cl, zonder toevoegingen",p:2.70,old:3.60,tag:"deal"},
+   {n:"Kefir del Sol Grapefruit Lime",d:"25cl sprankelende waterkefir",p:4.00},
+   {n:"Kefir del Sol Orange Lemon",d:"25cl waterkefir, citroen & sinaasappel",p:4.00},
+   {n:"Kefir del Sol Pineapple Hibiscus",d:"25cl waterkefir, ananas & hibiscus",p:4.00},
+   {n:"Cultcha Kombucha Passievrucht Limoen",d:"25cl",p:4.00},
+   {n:"Cultcha Kombucha Hibiscus Citrus",d:"25cl",p:4.00},
+   {n:"Cultcha Kombucha Appel Gember",d:"25cl",p:4.00},
+   {n:"Lemon Mama Bio Lemonade",d:"33cl biologische citroensoda",p:4.00},
+   {n:"Mango Mama Bio Lemonade",d:"33cl biologische mangosoda",p:4.00},
+   {n:"Passion Mama Bio Lemonade",d:"33cl passievrucht & limoen",p:4.00},
+   {n:"Pineapple Mama Bio Lemonade",d:"33cl kokoswater & ananas, geen bruis",p:4.00},
+ ]},
+ {id:"beers",name:"Beers",note:"",items:[
+   {n:"Corona",d:"4.6%",p:4.00},
+   {n:"Corona Cero 0.0",d:"Alcoholvrij",p:4.00},
+   {n:"Brouwerij 't IJ — IJwit",d:"Stevig Amsterdams witbier 6.5%",p:4.50},
+   {n:"Desperados Original",d:"5.9%",p:4.50},
+   {n:"Desperados 0.0",d:"Alcoholvrij met citrus",p:4.50},
+ ]},
+];
+
+const fmt=n=>"€"+n.toFixed(2).replace(".",",");
+const root=document.getElementById('menuRoot'),tabs=document.getElementById('tabs');
+
+// build tabs + sections
+MENU.forEach((cat,ci)=>{
+  const t=document.createElement('button');
+  t.className='tab'+(ci===0?' active':'');t.textContent=cat.name;t.dataset.id=cat.id;
+  t.onclick=()=>{document.getElementById('cat-'+cat.id).scrollIntoView({behavior:'smooth',block:'start'})};
+  tabs.appendChild(t);
+
+  const sec=document.createElement('section');sec.className='cat';sec.id='cat-'+cat.id;
+  sec.innerHTML=`<div class="cat-head"><h2>${cat.name}</h2></div>${cat.note?`<p class="cat-note">${cat.note}</p>`:''}<div class="items"></div>`;
+  const grid=sec.querySelector('.items');
+  cat.items.forEach(it=>{
+    const key=cat.id+'|'+it.n;
+    const tagHtml=it.tag==='vegan'?'<span class="tag vegan">Vegan</span>':it.tag==='veg'?'<span class="tag veg">Veggie</span>':it.tag==='deal'?'<span class="tag deal">Deal</span>':'';
+    const soldHtml=it.sold?'<span class="tag sold">Uitverkocht</span>':'';
+    const long=it.d.length>70;
+    const el=document.createElement('div');el.className='item'+(long?' full':'');
+    el.innerHTML=`<div class="item-info">
+        <h3>${it.n} ${tagHtml}${soldHtml}</h3>
+        <p>${it.d}</p>
+        <div class="item-foot">
+          <span class="price">${fmt(it.p)}${it.old?`<span class="old">${fmt(it.old)}</span>`:''}</span>
+          <button class="add-btn" data-key="${key}" ${it.sold?'disabled':''} aria-label="Toevoegen"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </div>
+      </div>`;
+    grid.appendChild(el);
+  });
+  root.appendChild(sec);
+});
+
+// ---------- CART ----------
+const cart={}; // key -> {n,p,q}
+const lookup={};
+MENU.forEach(c=>c.items.forEach(it=>lookup[c.id+'|'+it.n]={n:it.n,p:it.p}));
+
+function add(key,btn){
+  if(!cart[key])cart[key]={...lookup[key],q:0};
+  cart[key].q++;
+  render();toast(lookup[key].n+' toegevoegd');
+  if(btn){btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop')}
+}
+function chg(key,d){cart[key].q+=d;if(cart[key].q<=0)delete cart[key];render()}
+
+function render(){
+  const body=document.getElementById('cartBody'),foot=document.getElementById('cartFoot'),empty=document.getElementById('cartEmpty');
+  const keys=Object.keys(cart);
+  let count=0,sub=0;
+  keys.forEach(k=>{count+=cart[k].q;sub+=cart[k].q*cart[k].p});
+  // count badge
+  const cc=document.getElementById('cartCount');cc.textContent=count;cc.classList.toggle('show',count>0);
+  document.getElementById('cartSub').textContent=count>0?count+' artikel'+(count>1?'en':''):'Nog niks toegevoegd';
+  // body
+  body.querySelectorAll('.ci').forEach(e=>e.remove());
+  if(keys.length===0){empty.style.display='';foot.style.display='none';return}
+  empty.style.display='none';foot.style.display='';
+  keys.forEach(k=>{
+    const it=cart[k];const ci=document.createElement('div');ci.className='ci';
+    ci.innerHTML=`<div class="ci-info"><b>${it.n}</b><span>${fmt(it.p)}</span></div>
+      <div class="qty"><button data-m="${k}">−</button><b>${it.q}</b><button data-p="${k}">+</button></div>`;
+    body.appendChild(ci);
+  });
+  const deliv=2.50;
+  document.getElementById('sub').textContent=fmt(sub);
+  document.getElementById('tot').textContent=fmt(sub+deliv);
+}
+
+// events
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.add-btn');if(a&&!a.disabled){add(a.dataset.key,a);return}
+  if(e.target.dataset.m){chg(e.target.dataset.m,-1)}
+  if(e.target.dataset.p){chg(e.target.dataset.p,1)}
+});
+
+// drawer toggle (mobile)
+const cartEl=document.getElementById('cart'),overlay=document.getElementById('overlay');
+function openCart(){if(window.innerWidth<=880){cartEl.classList.add('open');overlay.classList.add('show')}}
+function closeCart(){cartEl.classList.remove('open');overlay.classList.remove('show')}
+document.getElementById('cartBtn').onclick=openCart;
+document.getElementById('cartClose').onclick=closeCart;
+overlay.onclick=closeCart;
+document.getElementById('checkout').onclick=()=>{toast('Demo: hier opent het afrekenscherm');};
+
+// toast
+let toastT;
+function toast(msg){const t=document.getElementById('toast');document.getElementById('toastText').textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1900)}
+
+// active tab on scroll
+const secs=MENU.map(c=>document.getElementById('cat-'+c.id));
+const tabEls=[...tabs.children];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.replace('cat-','');tabEls.forEach(t=>t.classList.toggle('active',t.dataset.id===id));const at=tabs.querySelector('.active');if(at)at.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}})},{rootMargin:'-150px 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+
+// ---------- live status ----------
+function applyStatus(){
+  const now=new Date();const m=now.getHours()*60+now.getMinutes();
+  const open=960,close=1230,deliv=995;
+  const isOpen=m>=open&&m<close,canDeliver=m>=deliv&&m<close;
+  const dot=document.getElementById('statusDot'),txt=document.getElementById('statusText');
+  if(isOpen){dot.className='dot open';txt.textContent=(canDeliver?'Nu open · we bezorgen':'Nu open · afhalen')+' tot 20:30';}
+  else{dot.className='dot closed';txt.textContent='Nu gesloten · '+(m<open?'opent om 16:00':'opent morgen om 16:00');}
+}
+applyStatus();setInterval(applyStatus,30000);
+render();
+</script>
+</body>
+</html>
